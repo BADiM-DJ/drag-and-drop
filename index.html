@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DragAndDrop</title>
+    <script src="./script.js" defer></script>
+</head>
+<style>
+
+    img{
+        width: 150px;
+        height: 120px;
+    }
+    .chicken{
+        top: 25px;
+        left: 25px;
+        max-width: 150px;
+        max-height: 120px;
+    }
+    .fish {
+        left: 260px;
+        top: 30px;
+    }
+    .shrimp {
+        left: 490px;
+        top: 50px;
+    }
+    .cat {
+        bottom: 25px;
+        right: 150px;
+        position: absolute;
+    }
+
+    div[data-js-dnd] img {
+        pointer-events: none;
+    }
+
+    .draggable {
+        position: absolute;
+        z-index: 1;
+        cursor: grab;
+        transition-property: scale, opacity;
+        transition-duration: 0.2s;
+        touch-action: none;
+    }
+    .draggable.is-dragging {
+        cursor: grabbing;
+        opacity: 0.5;
+        scale: 1.05;
+    }
+</style>
+<body>
+    <div class="chicken draggable" data-js-dnd>
+        <img  src="./img/chicken.png" alt="">
+    </div>
+    <div class="fish draggable" data-js-dnd>
+        <img   src="./img/fish.png" alt="">
+    </div>
+    <div class="shrimp draggable" data-js-dnd>
+        <img  src="./img/shrimp.png" alt="">
+    </div>
+    <div class="cat">
+        <img src="./img/cat.png" alt="">
+    </div>
+
+
+</body>
+</html>
